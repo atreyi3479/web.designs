@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atreyi web design</title>
+<meta name="claude:search" content="Atreyi's UI/UX and web design portfolio with three concept projects: a streetwear drop store, a skincare routine site and a scam message checker. Each screen flips between wireframe and final design. Soft pink, cherry and butter yellow.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* layout: design-canvas hero, then one case study per band with a wireframe/final switch */
+:root{--bg:#fbeff4;--card:#fff;--fg:#2b1427;--mute:#705668;--accent:#c4123f;--pop:#ffe478;--line:#e5cbd9;--on:#fff;
+--d:'Bricolage Grotesque',sans-serif;--b:'DM Sans',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d0f1b;--card:#2b1928;--fg:#fbeaf2;--mute:#c4a5b9;--accent:#ff6b8b;--line:#4a2f44;--on:#2b0a16;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d0f1b;--card:#2b1928;--fg:#fbeaf2;--mute:#c4a5b9;--accent:#ff6b8b;--line:#4a2f44;--on:#2b0a16;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--b)}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:20px;font-weight:700}
+nav div{display:flex;gap:20px}nav a{text-decoration:none}
+.hero{padding-block:48px 72px}
+.sel{position:relative;display:inline-block;border:1.5px solid var(--accent);padding:4px 14px;margin-block:12px}
+.sel i{position:absolute;width:10px;height:10px;background:var(--card);border:1.5px solid var(--accent)}
+.sel i:nth-of-type(1){left:-6px;top:-6px}.sel i:nth-of-type(2){right:-6px;top:-6px}.sel i:nth-of-type(3){left:-6px;bottom:-6px}.sel i:nth-of-type(4){right:-6px;bottom:-6px}
+h1{font-size:clamp(3.6rem,15vw,9rem);font-weight:800;letter-spacing:-.03em}
+.tag{background:var(--pop);color:#2b1427;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.85rem;display:inline-block}
+.lead{font-size:1.25rem;max-width:34ch}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:99px;padding:12px 22px;font:700 1rem var(--b);cursor:pointer;text-decoration:none}
+section{padding-block:56px;border-top:1.5px solid var(--line)}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:12px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.case>*{min-width:0}
+dl{margin:20px 0 0}dt{font-weight:700;color:var(--accent)}dd{margin:0 0 14px}
+.stage{text-align:center}
+.switch{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;margin-bottom:16px;background:var(--card)}
+.switch button{border:0;background:none;color:var(--fg);font:700 .85rem var(--b);padding:7px 16px;border-radius:99px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* phone screens keep their own brand colours */
+.phone{width:min(280px,100%);height:560px;margin:auto;border:8px solid #2b1427;border-radius:40px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:10px;padding:20px 14px 14px;background:var(--p);color:var(--t);--r:14px}
+.phone .top{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem}
+.phone h3{font-size:1.7rem}
+.art{flex:1;border-radius:var(--r);background:var(--a);color:var(--at);display:grid;place-content:center;text-align:center;font:800 2rem/1.1 var(--d);padding:12px}
+.row{display:flex;justify-content:space-between;gap:8px;background:var(--s);border-radius:var(--r);padding:10px 12px;font-size:.82rem}
+.cta{background:var(--c);color:var(--ct);border-radius:99px;padding:11px;text-align:center;font-weight:700;font-size:.85rem}
+.p1{--p:#111014;--t:#f4efe6;--a:#3a1d6e;--at:#f4efe6;--s:#222027;--c:#d8ff5e;--ct:#111014}
+.p2{--p:#fff5ee;--t:#4a2a2a;--a:#f7c9cf;--at:#7c2f45;--s:#fbe3d6;--c:#7c2f45;--ct:#fff}
+.p3{--p:#eef3ff;--t:#10204a;--a:#fff;--at:#c4123f;--s:#fff;--c:#2447d8;--ct:#fff}
+.wire{--p:#fff;--t:#666;--a:#e4e4e4;--at:#777;--s:#f0f0f0;--c:#888;--ct:#fff}
+.case{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+.case dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.browser{container-type:inline-size;border:2px solid #2b1427;border-radius:16px;overflow:hidden;text-align:left}
+.screen{background:var(--p);color:var(--t);font-size:1.65cqw;--r:1em}
+.bar{display:flex;align-items:center;gap:.5em;background:#2b1427;padding:.6em 1em}
+.bar b{width:.7em;height:.7em;border-radius:99px;background:#e5cbd9}.bar span{margin-left:1em;color:#fbeaf2;font-size:.8em}
+.page{padding:1.6em 2.4em 2.4em}.page .top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:1.6em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;min-height:27em}
+.cols>*{min-width:0}.side{display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.page h3{font-size:2.7em}.page p{margin:0}.page .art{font-size:2.6em;border-radius:.4em}
+.side>.art{font-size:2.2em;flex:1}.page .row{font-size:1em;padding:.7em 1em}.page .cta{font-size:1em;padding:.8em}
+.wire .art,.wire .row{border:1.5px dashed #999}
+.wire h3,.wire .art{font-family:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:20px;min-width:0}.card p{margin:8px 0 0;color:var(--mute)}
+.mail{user-select:all;font:800 clamp(1.1rem,5vw,2rem) var(--d);overflow-wrap:anywhere}
+footer{padding-block:32px;color:var(--mute);font-size:.9rem}
+
+</style>
+<div class="wrap">
+<nav><span>atreyi.design</span><div><a href="#work">Work</a><a href="#about">About</a><a href="#hello">Say hi</a></div></nav>
+<header class="hero">
+<span class="tag">Open to freelance projects</span><br>
+<div class="sel"><i></i><i></i><i></i><i></i><h1>Atreyi</h1></div>
+<p class="lead">UI/UX and web design with a soft heart and a clear layout. I design pages that look like a mood and work like a map.</p>
+<a class="btn" href="#work">See the work</a>
+</header>
+<main id="work"><section><div class="case"><div><span class="tag">Concept project · Streetwear store</span><h2 style="margin-top:14px">Vairagya drop</h2><dl><div><dt>Problem</dt><dd>Small tee drops often sell through DMs, so buyers have to ask for price, size and stock.</dd></div><div><dt>Idea</dt><dd>One screen per tee. Price, sizes and pieces left sit above the button.</dd></div><div><dt>Design choice</dt><dd>A near-black canvas so the print is the loudest thing, with one lime button.</dd></div></dl></div><div class="stage"><div class="switch" role="group" aria-label="Device for Vairagya store"><button aria-pressed="true" data-d="web">Website</button><button aria-pressed="false" data-d="mob">Mobile</button></div> <div class="switch" role="group" aria-label="View for Vairagya store"><button aria-pressed="true" data-v="final">Final</button><button aria-pressed="false" data-v="wire">Wireframe</button></div><div class="browser p1 skin" role="img" aria-label="Vairagya store desktop website"><div class="screen"><div class="bar"><b></b><b></b><b></b><span>vairagya.shop</span></div><div class="page"><div class="top"><span>VAIRAGYA</span><span>Drop 01 &nbsp; Size guide &nbsp; Bag (1)</span></div><div class="cols"><div class="art">वैराग्यं<br>परमं सुखम्</div><div class="side"><h3>Snapped rope tee</h3><p>Front and back print. Galaxy, hands and a rope that finally gives way.</p><div class="row"><span>S &nbsp; <b>M</b> &nbsp; L &nbsp; XL</span><span>Size guide</span></div><div class="row"><span>12 of 50 left</span><b>₹799</b></div><div class="cta">Add to bag</div></div></div></div></div></div><div class="phone p1 skin" hidden role="img" aria-label="Vairagya store mobile screen"><div class="top"><span>VAIRAGYA</span><span>Bag (1)</span></div><div class="art">वैराग्यं<br>परमं<br>सुखम्</div><h3>Snapped rope tee</h3><div class="row"><span>S &nbsp; <b>M</b> &nbsp; L &nbsp; XL</span><span>Size guide</span></div><div class="row"><span>12 of 50 left</span><b>₹799</b></div><div class="cta">Add to bag</div></div></div></div></section><section><div class="case"><div><span class="tag">Concept project · Skincare routine site</span><h2 style="margin-top:14px">Soft hour</h2><dl><div><dt>Problem</dt><dd>Skincare advice is scattered across reels, and it is hard to remember the order.</dd></div><div><dt>Idea</dt><dd>A morning and night checklist that shows the next step first.</dd></div><div><dt>Design choice</dt><dd>Blush and wine tones, rounded blocks and short labels to keep it calm.</dd></div></dl></div><div class="stage"><div class="switch" role="group" aria-label="Device for Soft hour routine"><button aria-pressed="true" data-d="web">Website</button><button aria-pressed="false" data-d="mob">Mobile</button></div> <div class="switch" role="group" aria-label="View for Soft hour routine"><button aria-pressed="true" data-v="final">Final</button><button aria-pressed="false" data-v="wire">Wireframe</button></div><div class="browser p2 skin" role="img" aria-label="Soft hour routine desktop website"><div class="screen"><div class="bar"><b></b><b></b><b></b><span>softhour.care</span></div><div class="page"><div class="top"><span>soft hour</span><span>Morning &nbsp; Night &nbsp; My shelf</span></div><div class="cols"><div class="side"><h3>Your night, in four steps</h3><p>Tick each step as you go. The next one is always on top.</p><div class="row"><span>1. Cleanser</span><b>Now</b></div><div class="row"><span>2. Serum</span><span>Next</span></div><div class="row"><span>3. Moisturiser</span><span>Later</span></div><div class="row"><span>4. Lip balm</span><span>Later</span></div><div class="cta">Mark as done</div></div><div class="art">next:<br>cleanse</div></div></div></div></div><div class="phone p2 skin" hidden role="img" aria-label="Soft hour routine mobile screen"><div class="top"><span>soft hour</span><span>Night</span></div><h3>Your night, in four steps</h3><div class="art">next:<br>cleanse</div><div class="row"><span>1. Cleanser</span><b>Now</b></div><div class="row"><span>2. Serum</span><span>Next</span></div><div class="row"><span>3. Moisturiser</span><span>Later</span></div><div class="row"><span>4. Lip balm</span><span>Later</span></div><div class="cta">Mark as done</div></div></div></div></section><section><div class="case"><div><span class="tag">Concept project · Scam message checker</span><h2 style="margin-top:14px">RedFlag</h2><dl><div><dt>Problem</dt><dd>A suspicious message creates panic, and people click before they think.</dd></div><div><dt>Idea</dt><dd>Paste the message and get a plain verdict with the exact reasons.</dd></div><div><dt>Design choice</dt><dd>The verdict is the biggest element. The next safe action is one button.</dd></div></dl></div><div class="stage"><div class="switch" role="group" aria-label="Device for RedFlag checker"><button aria-pressed="true" data-d="web">Website</button><button aria-pressed="false" data-d="mob">Mobile</button></div> <div class="switch" role="group" aria-label="View for RedFlag checker"><button aria-pressed="true" data-v="final">Final</button><button aria-pressed="false" data-v="wire">Wireframe</button></div><div class="browser p3 skin" role="img" aria-label="RedFlag checker desktop website"><div class="screen"><div class="bar"><b></b><b></b><b></b><span>redflag.check</span></div><div class="page"><div class="top"><span>RedFlag</span><span>How it works &nbsp; History</span></div><div class="cols"><div class="side"><h3>Is this message a scam?</h3><div class="row"><span>"Your account will be blocked today. Click to verify."</span></div><div class="cta">Check message</div><p>Do not click any link while you check.</p></div><div class="side"><div class="art">Likely a scam</div><div class="row"><span>Creates urgency</span><b>!</b></div><div class="row"><span>Asks you to click a link</span><b>!</b></div><div class="row"><span>No sender name</span><b>!</b></div><div class="cta">Block and report</div></div></div></div></div></div><div class="phone p3 skin" hidden role="img" aria-label="RedFlag checker mobile screen"><div class="top"><span>RedFlag</span><span>History</span></div><div class="row"><span>"Your account will be blocked today. Click to verify."</span></div><div class="art">Likely<br>a scam</div><div class="row"><span>Creates urgency</span><b>!</b></div><div class="row"><span>Asks you to click a link</span><b>!</b></div><div class="row"><span>No sender name</span><b>!</b></div><div class="cta">Block and report</div></div></div></div></section></main>
+<section><h2>How I work</h2><div class="grid"><div class="card"><h3>1. Listen</h3><p>What the page is for, who opens it and what they should do next.</p></div><div class="card"><h3>2. Wireframe</h3><p>Boxes first, so the flow is right before any colour.</p></div><div class="card"><h3>3. Style</h3><p>Type, colour and mood that belong to the brand.</p></div><div class="card"><h3>4. Hand over</h3><p>Website and mobile screens, ready to build.</p></div></div></section>
+<section id="about"><h2>About me</h2><p class="lead">I'm a B.Tech Computer Science student based in Delhi NCR. I like design that feels romantic and personal, and code that makes it real.</p><h3 style="margin-block:24px 14px">What I can design for you</h3><div class="grid"><div class="card"><h3>Landing pages</h3><p>For a launch, a drop or an event.</p></div><div class="card"><h3>Portfolio sites</h3><p>For creators, artists and students.</p></div><div class="card"><h3>App screens</h3><p>Mobile flows from wireframe to final.</p></div><div class="card"><h3>Redesigns</h3><p>A clearer, prettier version of what you have.</p></div></div></section>
+<section id="hello"><h2>Got an idea? Say hi.</h2><p class="mail" id="mail">atreyipandey6@gmail.com</p><button class="btn" id="copy">Copy email</button></section>
+<footer>Selected work: self-initiated concept projects. © 2026 Atreyi</footer>
+</div>
+<script>
+document.querySelectorAll('.stage').forEach(s=>s.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=b.dataset;if(d.d){s.querySelector('.browser').hidden=d.d!=='web';s.querySelector('.phone').hidden=d.d!=='mob'}else s.querySelectorAll('.skin').forEach(e=>e.classList.toggle('wire',d.v==='wire'))}));
+const c=document.getElementById('copy');c.onclick=()=>{const fail=()=>{getSelection().selectAllChildren(document.getElementById('mail'));c.textContent='Selected, now copy it'};try{navigator.clipboard.writeText('atreyipandey6@gmail.com').then(()=>c.textContent='Copied',fail)}catch(e){fail()}};
+</script>
+</body></html>
